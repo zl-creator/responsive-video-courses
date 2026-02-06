@@ -189,5 +189,5 @@ catalog:
   vxe-pc-ui: ^4.5.35
   vxe-table: 4.13.16
   watermark-js-plus: ^1.6.0
-  zod: ^3.24.3
+  zod: ^4.3.6
   zod-defaults: ^0.1.3
