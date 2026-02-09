@@ -25,9 +25,9 @@ export default defineConfig(async () => {
         proxy: {
           '/prod-api': {
             changeOrigin: true,
-            rewrite: (path) => path,
+            rewrite: (path) => path.replace(/^\/prod-api/, '/api'),
             // mock代理目标地址
-            // target: 'https://gc.fh.vrndeco.cn',
+            target: 'http://localhost:5320',
             ws: true,
           },
         },

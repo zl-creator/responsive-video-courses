@@ -38,34 +38,6 @@ const coreRoutes: RouteRecordRaw[] = [
     redirect: preferences.app.defaultHomePath,
     children: [],
   },
-  /**
-   * 大屏页面路由
-   * 使用大屏专用布局
-   */
-  {
-    // component: () => import('#/layouts/big-screen.vue'),
-    // name: 'BigScreen',
-    // path: '/big-screen',
-    // meta: {
-    //   title: '产业大脑大屏',
-    //   hideInMenu: true,
-    //   hideInBreadcrumb: true,
-    //   hideInTab: true,
-    // },
-    // children: [
-    //   {
-    path: '/big-screen',
-    name: 'BigScreenIndex',
-    component: () => import('#/views/dashboard/big-screen/index.vue'),
-    meta: {
-      title: '产业大脑大屏',
-      hideInMenu: true,
-      hideInBreadcrumb: true,
-      hideInTab: true,
-    },
-    // },
-    // ],
-  },
   {
     component: () => import('#/views/_core/social-callback/index.vue'),
     meta: {

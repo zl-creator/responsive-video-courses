@@ -39,18 +39,8 @@ export const localMenuList: RouteRecordStringComponent[] = [
     },
     name: 'Dashboard',
     path: '/',
-    redirect: '/analytics',
-    // redirect: '/big-screen',
+    redirect: '/course/list',
     children: [
-      // {
-      //   name: 'BigScreen',
-      //   path: '/big-screen',
-      //   component: '/dashboard/big-screen/index',
-      //   meta: {
-      //     affixTab: true,
-      //     title: 'page.dashboard.bigScreen',
-      //   },
-      // },
       {
         name: 'Analytics',
         path: '/analytics',
@@ -60,48 +50,7 @@ export const localMenuList: RouteRecordStringComponent[] = [
           title: 'page.dashboard.analytics',
         },
       },
-      // {
-      //   name: 'Workspace',
-      //   path: '/workspace',
-      //   component: '/dashboard/workspace/index',
-      //   meta: {
-      //     title: 'page.dashboard.workspace',
-      //   },
-      // },
-      // {
-      //   name: 'VbenDocument',
-      //   path: '/vben-admin/document',
-      //   component: 'IFrameView',
-      //   meta: {
-      //     icon: 'lucide:book-open-text',
-      //     iframeSrc: 'https://dapdap.top',
-      //     keepAlive: true,
-      //     title: $t('demos.vben.document'),
-      //   },
-      // },
-      // {
-      //   name: 'V5UpdateLog',
-      //   path: '/changelog',
-      //   component: '/演示使用自行删除/changelog/index',
-      //   meta: {
-      //     icon: 'lucide:book-open-text',
-      //     keepAlive: true,
-      //     title: '更新记录',
-      //     badge: `当前: ${version}`,
-      //     badgeVariants: 'bg-primary',
-      //   },
-      // },
     ],
   },
-  // {
-  //   component: '/_core/about/index',
-  //   meta: {
-  //     icon: 'lucide:copyright',
-  //     order: 9999,
-  //     title: $t('demos.vben.about'),
-  //   },
-  //   name: 'About',
-  //   path: '/vben-admin/about',
-  // },
   ...localRoutes,
 ];

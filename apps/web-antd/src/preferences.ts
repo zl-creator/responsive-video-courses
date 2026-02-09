@@ -9,9 +9,9 @@ export const overridesPreferences = defineOverridesPreferences({
   // overrides
   app: {
     /**
-     * 不要动这里  后端路由模式
+     * 前端路由模式（原型开发）
      */
-    accessMode: 'backend',
+    accessMode: 'frontend',
     /**
      * 不需要refresh token 由后端处理
      */
@@ -25,9 +25,9 @@ export const overridesPreferences = defineOverridesPreferences({
      */
     name: import.meta.env.VITE_APP_TITLE,
     /**
-     * 默认首页路径 - 修改为大屏页面
+     * 默认首页路径 - 设置为个人中心页面
      */
-    // defaultHomePath: '/big-screen',
+    defaultHomePath: '/course/list',
     /**
      * 不支持modal模式 需要改动的地方太多
      * 1. 正常重新登录后不会再触发接口请求 即触发登录超时的页面为空数据

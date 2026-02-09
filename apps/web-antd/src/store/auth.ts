@@ -11,7 +11,8 @@ import { resetAllStores, useAccessStore, useUserStore } from '@vben/stores';
 import { notification } from 'ant-design-vue';
 import { defineStore } from 'pinia';
 
-import { doLogout, getUserInfoApi, loginApi, seeConnectionClose } from '#/api';
+import { doLogout, seeConnectionClose } from '#/api';
+import { getAllMenusApi } from '#/api/core/menu';
 import { $t } from '#/locales';
 
 import { useDictStore } from './dict';
@@ -36,22 +37,42 @@ export const useAuthStore = defineStore('auth', () => {
     let userInfo: null | UserInfo = null;
     try {
       loginLoading.value = true;
-      const { access_token } = await loginApi(params);
+
+      // ===== 模拟登录模式（原型开发使用） =====
+      // 跳过真实的后端 API 调用，直接使用模拟数据
+      const mockToken = `mock_access_token_${Date.now()}`;
 
       // 将 accessToken 存储到 accessStore 中
-      accessStore.setAccessToken(access_token);
-      accessStore.setRefreshToken(access_token);
+      accessStore.setAccessToken(mockToken);
+      accessStore.setRefreshToken(mockToken);
 
-      // 获取用户信息并存储到 accessStore 中
-      userInfo = await fetchUserInfo();
+      // 模拟用户信息
+      userInfo = {
+        avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${
+          params.username || 'admin'
+        }`,
+        email: 'admin@example.com',
+        permissions: ['*:*:*'], // 所有权限
+        realName: '管理员',
+        roles: ['admin'],
+        userId: 1,
+        username: params.username || 'admin',
+      };
+
       /**
        * 设置用户信息
        */
       userStore.setUserInfo(userInfo);
       /**
-       * 在这里设置权限
+       * 设置权限码
        */
       accessStore.setAccessCodes(userInfo.permissions);
+
+      /**
+       * 加载菜单数据（前端路由模式需要）
+       */
+      const menus = await getAllMenusApi();
+      accessStore.setAccessMenus(menus);
 
       if (accessStore.loginExpired) {
         accessStore.setLoginExpired(false);
@@ -100,27 +121,18 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function fetchUserInfo() {
-    const backUserInfo = await getUserInfoApi();
-    /**
-     * 登录超时的情况
-     */
-    if (!backUserInfo) {
-      throw new Error('获取用户信息失败.');
-    }
-    const { permissions = [], roles = [], user } = backUserInfo;
-    /**
-     * 从后台user -> vben user转换
-     */
+    // 模拟用户信息（原型开发使用）
     const userInfo: UserInfo = {
-      avatar: user.avatar ?? '',
-      permissions,
-      realName: user.nickName,
-      roles,
-      userId: user.userId,
-      username: user.userName,
-      email: user.email ?? '',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin',
+      email: 'admin@example.com',
+      permissions: ['*:*:*'],
+      realName: '管理员',
+      roles: ['admin'],
+      userId: 1,
+      username: 'admin',
     };
     userStore.setUserInfo(userInfo);
+
     /**
      * 需要重新加载字典
      * 比如退出登录切换到其他租户

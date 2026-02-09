@@ -2,10 +2,9 @@ import type { EventHandlerRequest, H3Event } from 'h3';
 
 export function useResponseSuccess<T = any>(data: T) {
   return {
-    code: 0,
+    code: 200,
     data,
-    error: null,
-    message: 'ok',
+    msg: '操作成功',
   };
 }
 
@@ -13,7 +12,7 @@ export function usePageResponseSuccess<T = any>(
   page: number | string,
   pageSize: number | string,
   list: T[],
-  { message = 'ok' } = {},
+  { msg = '操作成功' } = {},
 ) {
   const pageData = pagination(
     Number.parseInt(`${page}`),
@@ -26,16 +25,14 @@ export function usePageResponseSuccess<T = any>(
       items: pageData,
       total: list.length,
     }),
-    message,
+    msg,
   };
 }
 
-export function useResponseError(message: string, error: any = null) {
+export function useResponseError(message: string, _error: any = null) {
   return {
-    code: -1,
-    data: null,
-    error,
-    message,
+    code: 500,
+    msg: message,
   };
 }
 
